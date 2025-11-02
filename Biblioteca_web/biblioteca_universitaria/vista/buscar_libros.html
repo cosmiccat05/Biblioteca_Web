@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Buscar libros</title>
+</head>
+<body>
+    <header>
+        <h2>Bienvenido/a, {{ nombre }}</h2>
+    </header>
+    
+    <form method="POST">
+        <label>Buscar por:</label>
+        <select name="filtro">
+            <option value="titulo" {% if filtro_seleccionado == 'titulo' %}selected{% endif %}>Título</option>
+            <option value="autor" {% if filtro_seleccionado == 'autor' %}selected{% endif %}>Autor</option>
+            <option value="categoria" {% if filtro_seleccionado == 'categoria' %}selected{% endif %}>Categoría</option>
+        </select>
+
+        <input type="text" name="criterio" placeholder="Escribe aquí..." value="{{ criterio_ingresado }}">
+        <button type="submit">Buscar</button>
+    </form>
+
+    {% with mensajes = get_flashed_messages(with_categories=true) %}
+        {% for categoria, mensaje in mensajes %}
+            <p style="color:green;">{{ mensaje }}</p>
+        {% endfor %}
+    {% endwith %}
+
+    {% if libros %}
+        <h3>Libros disponibles:</h3>
+        <ul>
+            {% for libro in libros %}
+                <li>
+                    <strong>{{ libro.titulo }}</strong> - {{ libro.autor }} ({{ libro.categoria }})<br>
+                    {% if libro.disponible %}
+                        <form method="POST" action="/reservar/{{ libro.id }}">
+                            <label>Fecha de recogida:</label>
+                            <input type="date" name="fecha_recogida" required>
+                            <button type="submit">Reservar</button>
+                        </form>
+                    {% else %}
+                        <em>No disponible</em>
+                    {% endif %}
+                </li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p>No se encontraron libros.</p>
+    {% endif %}
+
+    <br>
+    <a href="/logout">Cerrar sesión</a> | <a href="/mis_reservas">Mis reservas</a>
+
+</body>
+</html>

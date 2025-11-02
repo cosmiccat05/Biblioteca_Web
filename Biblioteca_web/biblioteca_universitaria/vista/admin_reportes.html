@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reportes</title>
+</head>
+<body>
+    <header>
+        <h2>Reportes administrativos</h2>
+    </header>
+    
+    <a href="/admin/inventario"> Volver al inventario</a> | <a href="/logout">Cerrar sesión</a>
+
+    <h3>Disponibilidad de Libros</h3>
+    <ul>
+        <li><strong>Disponibles:</strong> {{ disponibilidad.disponibles }}</li>
+        <li><strong>No disponibles:</strong> {{ disponibilidad.no_disponibles }}</li>
+    </ul>
+
+    <h3>Libros más reservados</h3>
+    <table border="1">
+        <tr><th>Título</th><th>Total de reservas</th></tr>
+        {% for libro in top_libros %}
+        <tr><td>{{ libro.titulo }}</td><td>{{ libro.total_reservas }}</td></tr>
+        {% endfor %}
+    </table>
+
+    <h3>Reservas del mes</h3>
+    <p>Total de reservas realizadas en el mes actual: <strong>{{ reservas_mes.total }}</strong></p>
+
+    <h3>Libros por categoría</h3>
+    <table border="1">
+        <tr><th>Categoría</th><th>Cantidad</th></tr>
+        {% for c in por_categoria %}
+        <tr><td>{{ c.categoria or "Sin categoría" }}</td><td>{{ c.cantidad }}</td></tr>
+        {% endfor %}
+    </table>
+
+    <h3>Libros eliminados</h3>
+    {% if libros_eliminados %}
+    <table border="1">
+        <tr><th>Título</th><th>Autor</th><th>Categoría</th></tr>
+        {% for libro in libros_eliminados %}
+        <tr>
+            <td>{{ libro.titulo }}</td>
+            <td>{{ libro.autor }}</td>
+            <td>{{ libro.categoria or 'Sin categoría' }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+    {% else %}
+    <p>No hay libros eliminados.</p>
+    {% endif %}
+
+</body>
+</html>

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inventario administrador</title>
+</head>
+<body>
+    <header>
+        <h2>Inventario de libros</h2>
+    </header>
+    
+    <a href="/admin/agregar">Agregar nuevo libro</a> | <a href="/admin/reportes">Ver reportes</a>
+
+    {% with mensajes = get_flashed_messages(with_categories=true) %}
+        {% if mensajes %}
+            {% for categoria, mensaje in mensajes %}
+            {% if categoria == 'error' %}
+                <p style="color: red;">{{ mensaje }}</p>
+            {% elif categoria == 'success' %}
+                <p style="color: green;">{{ mensaje }}</p>
+            {% else %}
+                <p>{{ mensaje }}</p>
+            {% endif %}
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    <table border="1">
+        <tr>
+            <th>Título</th><th>Autor</th><th>Categoría</th><th>Disponible</th><th>Acciones</th>
+        </tr>
+        {% for libro in libros %}
+        <tr>
+            <td>{{ libro.titulo }}</td>
+            <td>{{ libro.autor }}</td>
+            <td>{{ libro.categoria }}</td>
+            <td>{{ 'Sí' if libro.disponible else 'No' }}</td>
+            <td>
+                <a href="/admin/editar/{{ libro.id }}">Editar</a>
+                <form action="/admin/eliminar/{{ libro.id }}" method="POST" style="display:inline;">
+                    <button type="submit">Eliminar</button>
+                </form>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+    <a href="/logout">Cerrar sesión</a>
+</body>
+</html>

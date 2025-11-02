@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mis reservas</title>
+</head>
+<body>
+    <header>
+        <h2>Mis reservas</h2>
+    </header>
+    {% with mensajes = get_flashed_messages(with_categories=true) %}
+        {% for categoria, mensaje in mensajes %}
+            <p style="color:green;">{{ mensaje }}</p>
+        {% endfor %}
+    {% endwith %}
+
+    <ul>
+        {% for r in reservas %}
+            <li>
+                <strong>{{ r.titulo }}</strong> |
+                Reserva: {{ r.fecha_reserva }} |
+                Recogida: {{ r.fecha_recogida }} |
+                Estado: {{ r.estado }}
+
+                {% if r.estado == 'activa' %}
+                    <form method="POST" action="/cancelar_reserva/{{ r.id }}" style="display:inline;">
+                        <button type="submit">Cancelar</button>
+                    </form>
+                {% endif %}
+            </li>
+        {% endfor %}
+    </ul>
+
+    <br>
+    <a href="/buscar">Volver</a> | <a href="/logout">Cerrar sesión</a>
+</body>
+</html>

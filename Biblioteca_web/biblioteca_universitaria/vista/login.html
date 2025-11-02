@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Iniciar sesión</title>
+</head>
+<body>
+    <header>
+        <h2>Iniciar sesión</h2>
+    </header>
+
+     {% with mensajes = get_flashed_messages(with_categories=true) %}
+        {% for categoria, mensaje in mensajes %}
+            <p style="color:red;">{{ mensaje }}</p>
+        {% endfor %}
+    {% endwith %}
+
+    <section>
+        <form method="POST">
+            <label>Correo:</label>
+            <input type="email" name="correo" required><br>
+
+            <label>Contraseña:</label>
+            <input type="password" name="contrasena" required><br>
+
+            <button type="submit">Ingresar</button>
+        </form>
+    </section>
+    
+</body>
+</html>
